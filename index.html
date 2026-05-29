@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grace C. Steven — Brand Value Architect</title>
+  <meta name="description" content="End to end strategic marketing leadership and implementation. Content marketing, ROI-based SEO and digital marketing strategies as key strengths.">
+  <meta name="keywords" content="SEO, content marketing, digital marketing, funnel conversion, lead generation, brand strategy">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">Marketing<span>smith</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="contact.html"><span class="nav-wa">Let's Talk</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="home-hero">
+    <img class="hero-bg"
+      src="https://static.wixstatic.com/media/77e347_034266878a3c420bba77c774a88c17f5~mv2.jpeg"
+      alt="Landscape that projects clear vision">
+    <div class="home-hero-content">
+      <p class="hero-eyebrow">Marketingsmith</p>
+      <h1>Grace C.<br><em>Steven</em></h1>
+      <p class="hero-title">Brand Value Architect</p>
+      <a href="about.html" class="btn">Read my story</a>
+      <a href="contact.html" class="btn btn-outline">Work with me</a>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip">
+    <div class="container">
+      <div class="about-strip-inner">
+        <div class="about-strip-img fade-in">
+          <img src="https://static.wixstatic.com/media/77e347_12625eb87f7a456b93c0b427d4e530c6~mv2.jpg"
+               alt="Grace C. Steven">
+        </div>
+        <div class="about-strip-text fade-in">
+          <p class="section-label">About</p>
+          <h2>Two decades in.<br><em>Still excited on a Monday morning.</em></h2>
+          <br>
+          <p class="lead">I've spent my career helping brands across retail, services, property, and education do the hard, rewarding work of becoming distinct — building marketing systems that hold together at scale, across platforms, across cultures.</p>
+          <p>I'm a big-picture thinker who genuinely enjoys the small-picture doing. What keeps the work fresh? The intersection of empathy and analysis — and the conviction that AI isn't just changing <em>how</em> marketers work. It's rewriting what brands can know about their audiences, how fast they can move from insight to action, and how far a well-built marketing system can actually reach.</p>
+          <p>We're not optimising the old playbook. We're in the middle of writing a new one — and that's exactly where I want to be.</p>
+          <a href="about.html" class="btn">Full experience</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="container">
+      <p class="section-label fade-in">What I do</p>
+      <h2 class="fade-in">Where strategy meets <em>craft</em></h2>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon"></div>
+          <h3>Branding</h3>
+          <p>Build brand equity, create brand guidelines, and lead rebranding launches that stick — and mean something.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"></div>
+          <h3>Digital Marketing</h3>
+          <p>SEO, SEM, social media strategy, and performance-driven website development to meet lead generation goals.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"></div>
+          <h3>Performance Marketing</h3>
+          <p>Strategic analysis, funnel conversion, acquisition architecture, measurement, and retention — joined up.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon"></div>
+          <h3>Content Creation</h3>
+          <p>Compelling content for social media, pitches, landing pages, newsletters, and PR angles that get coverage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2019–2025 Grace C. Steven &nbsp;·&nbsp; <a href="https://wa.me/628121061700">WhatsApp</a></p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="media.html">Media</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

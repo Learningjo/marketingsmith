@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media — Grace C. Steven</title>
+  <meta name="description" content="Video reel and press coverage for Grace C. Steven, marketing strategist and brand value architect.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">Marketing<span>smith</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="media.html" class="active">Media</a></li>
+      <li><a href="contact.html"><span class="nav-wa">Let's Talk</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <img src="https://static.wixstatic.com/media/77e347_6b3150466ad2469e8f48b476303f3db4~mv2.jpg" alt="">
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow">Media</p>
+      <h1>Work in<br><em>motion</em></h1>
+    </div>
+  </header>
+
+  <!-- VIDEO -->
+  <section>
+    <div class="container fade-in">
+      <p class="section-label">Impact + Product Storytelling Reel</p>
+      <h2 style="margin-bottom:2rem;">40" <em>Reel</em></h2>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/5yhVV4e_tDM?rel=0&showinfo=0"
+          title="Impact and Product Storytelling Reel — Grace C. Steven"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section style="background:var(--cream-dark);">
+    <div class="container fade-in">
+      <p class="section-label">Press Coverage</p>
+      <h2 style="margin-bottom:2rem;">In the <em>press</em></h2>
+      <div class="press-note">
+        <p>Press clippings and media features are available on request. Notable coverage includes work on the Du Anyam × Peatland Restorative Agency project, which was featured in <a href="https://indonesiaexpat.id/travel/travel-to-south-kalimantan-women-artisans-as-global-changemakers/" target="_blank" rel="noopener" style="color:var(--terra);">Indonesia Expat</a> — <em>"Travel to South Kalimantan: Women Artisans as Global Changemakers."</em></p>
+        <br>
+        <p>For a full press portfolio, please <a href="contact.html" style="color:var(--terra);">get in touch</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVES CTA -->
+  <section>
+    <div class="container" style="text-align:center;">
+      <p class="section-label" style="display:inline-block;">More</p>
+      <h2 style="margin-bottom:1.5rem;">Interested in the <em>full picture?</em></h2>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto 2rem;">Creatives, design and copy portfolio available on request — or let's just talk.</p>
+      <a href="contact.html" class="btn">Start a conversation</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2019–2025 Grace C. Steven &nbsp;·&nbsp; <a href="https://wa.me/628121061700">WhatsApp</a></p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="media.html">Media</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
