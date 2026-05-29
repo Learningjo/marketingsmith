@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultancy — Grace C. Steven</title>
+  <meta name="description" content="Purpose-driven consultancy work with Du Anyam and other social enterprises. Marketing strategy, brand equity, and B2B lead generation.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .consultancy-hero {
+      position: relative; overflow: hidden;
+      height: 60vh; min-height: 360px;
+    }
+    .consultancy-hero img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .consultancy-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,26,23,0.7) 0%, rgba(28,26,23,0.2) 60%, transparent 100%);
+    }
+    .consultancy-hero-text {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+      padding: clamp(2rem, 5vw, 4rem);
+      color: var(--white);
+    }
+    .consultancy-hero-text h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300; line-height: 1.1;
+    }
+    .consultancy-hero-text h1 em { font-style: italic; color: var(--terra); }
+
+    .du-anyam-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .du-anyam-grid .services-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.7rem;
+      margin-top: 1.5rem;
+    }
+    .du-anyam-grid .services-list li {
+      font-size: 0.92rem; color: var(--muted);
+      padding-left: 1.4rem; position: relative; line-height: 1.65;
+    }
+    .du-anyam-grid .services-list li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--terra); font-size: 0.8rem;
+    }
+    .outcome-banner {
+      margin-top: 2rem;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 1.2rem 1.6rem;
+      border-radius: 2px;
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .outcome-banner strong { color: var(--terra); }
+    .other-clients {
+      margin-top: 2rem;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+    .other-clients p {
+      font-size: 0.82rem; color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase; font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+    .other-clients .client-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .client-tag {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 2px;
+    }
+    .sidebar-sticky {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    .du-anyam-side img {
+      width: 100%; border-radius: 2px;
+      aspect-ratio: 3/4; object-fit: cover;
+      object-position: center center;
+      margin-bottom: 1.5rem;
+    }
+    .quote-block {
+      background: var(--cream-dark);
+      text-align: center;
+      padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 5vw, 3rem);
+    }
+    .quote-block blockquote {
+      font-family: var(--font-head);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--ink);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+    .quote-block cite {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terra);
+      font-style: normal;
+      font-weight: 500;
+    }
+    .video-section { }
+    .video-section h2 { margin-bottom: 0.5rem; }
+    .video-section .subtitle {
+      color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem;
+    }
+    .tea-cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 340px;
+    }
+    .tea-cta-img {
+      overflow: hidden;
+    }
+    .tea-cta-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .tea-cta-text {
+      background: var(--ink);
+      padding: clamp(2.5rem, 5vw, 4rem);
+      display: flex; flex-direction: column; justify-content: center;
+      color: var(--cream);
+    }
+    .tea-cta-text p.eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--terra);
+      font-weight: 500; margin-bottom: 1rem;
+    }
+    .tea-cta-text h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300; line-height: 1.2;
+      color: var(--cream); margin-bottom: 0.6rem;
+    }
+    .tea-cta-text h2 em { font-style: italic; color: var(--terra); }
+    .tea-cta-text p.sub {
+      color: rgba(255,255,255,0.55); font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) {
+      .du-anyam-grid { grid-template-columns: 1fr; }
+      .sidebar-sticky { position: static; }
+      .du-anyam-side img { aspect-ratio: 16/9; }
+      .tea-cta { grid-template-columns: 1fr; }
+      .tea-cta-img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">Marketing<span>smith</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="consultancy.html" class="active">Consultancy</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="contact.html"><span class="nav-wa">Let's Talk</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="consultancy-hero">
+    <img src="https://static.wixstatic.com/media/77e347_f2d8581db49a4e63a0fabe79b44aae7a~mv2.jpg"
+         alt="Purpose-driven consultancy">
+    <div class="consultancy-hero-text">
+      <p class="page-hero-eyebrow" style="margin-bottom:0.6rem;">Consultancy</p>
+      <h1>Purpose-driven<br><em>work</em></h1>
+    </div>
+  </div>
+
+  <!-- DU ANYAM SECTION -->
+  <section>
+    <div class="container">
+      <div class="du-anyam-grid fade-in">
+        <div class="du-anyam-main">
+          <p class="section-label">2019 – Current</p>
+          <h2>Du Anyam — <em>Ongoing Project</em></h2>
+          <br>
+          <p>Social enterprise Du Anyam empowers women weavers in rural Indonesia through the co-creation of wicker-based corporate gifts — turning a traditional craft into a sustainable livelihood and a story the world wants to hear.</p>
+          <p>My consultancy scope spans strategy through to execution:</p>
+
+          <ul class="services-list">
+            <li>Actionable marketing strategies to build brand equity and optimize B2B as the primary revenue stream</li>
+            <li>Define problems, draw efficient business processes, and direct Playbooks</li>
+            <li>Establish and execute marketing performance metrics and iterative funnel conversions</li>
+            <li>Assess and distill information into content strategy, precision profiling, integrating product and brand stories</li>
+            <li>Create media pitch angles and generate media coverage</li>
+            <li>Lead digital marketing strategy — SEO, SEM, Social Media (paid and organic), new website development</li>
+            <li>Implementation of CRM — define customer journey and report requirements</li>
+            <li>Develop Customer Journey communications toolkit for Corporate Sales</li>
+          </ul>
+
+          <div class="outcome-banner">
+            Outcome: Secured a long-term vendor contract with the <strong>world's largest furnishings company</strong>
+          </div>
+
+          <div class="other-clients">
+            <p>Other Social Enterprise Clients</p>
+            <div class="client-tags">
+              <span class="client-tag">Threadapeutic</span>
+              <span class="client-tag">Matesai</span>
+              <span class="client-tag">Reaching Out Vietnam</span>
+              <span class="client-tag">Mala Ecotours</span>
+              <span class="client-tag">Nichoa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="du-anyam-side sidebar-sticky">
+          <img src="https://static.wixstatic.com/media/77e347_e0f55dbe69dc4a01abb9667d11335bcf~mv2.jpeg"
+               alt="Du Anyam weaver">
+          <a href="portfolio.html" class="btn" style="width:100%;text-align:center;display:block;">
+            See case study →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section" style="background:var(--cream-dark);">
+    <div class="container fade-in">
+      <p class="section-label">Watch</p>
+      <h2>How to Sell Combs <em>to Monks</em></h2>
+      <p class="subtitle">In 50 seconds — on strategy, creativity, and making the impossible case</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/3h0d7MCWrLM?rel=0&showinfo=0&autohide=0"
+          title="How to Sell Combs to Monks — Grace C. Steven"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-block fade-in">
+    <blockquote>"Without strategy, execution is aimless. Without execution, strategy is useless."</blockquote>
+    <cite>Morris Chang</cite>
+  </div>
+
+  <!-- TEA CTA -->
+  <div class="tea-cta fade-in">
+    <div class="tea-cta-img">
+      <img src="https://static.wixstatic.com/media/5832934f1fcd43fa9fe8c4acc9bc2451.jpg" alt="Tea time">
+    </div>
+    <div class="tea-cta-text">
+      <p class="eyebrow">What matters most to you?</p>
+      <h2>Let's chat over tea<br>and <em>explore</em></h2>
+      <p class="sub">I'm happy to listen first — no agenda, just a conversation.</p>
+      <a href="contact.html" class="btn">Connect</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2019–2025 Grace C. Steven &nbsp;·&nbsp; <a href="https://wa.me/628121061700">WhatsApp</a></p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="consultancy.html">Consultancy</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="media.html">Media</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
